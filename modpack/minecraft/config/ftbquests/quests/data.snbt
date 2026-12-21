@@ -1,0 +1,6 @@
+{
+	// Общие настройки книги квестов «Живого мира»
+	default_hide_dependency_lines: false
+	default_quest_shape: "hex"
+	default_quest_size: 1.0
+}

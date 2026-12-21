@@ -1,0 +1,69 @@
+{
+	// Глава 4 — «Корона и заставы» (сюжет)
+	// Своя колония, пропуска, конфликт с бандитами
+	title: "Корона и заставы"
+	icon: "minecraft:golden_helmet"
+	tags: ["story"]
+	quests: [
+		{
+			id: "d400000000000001"
+			title: "Королевская грамота"
+			description: ["Получи грамоту на основание колонии у Гильдмастеров (предмет «Грамота» из CustomNPCs)."]
+			x: 0.0
+			y: 0.0
+			dependencies: ["c300000000000011"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "xp", xp: 100 }
+			]
+		}
+		{
+			id: "d400000000000002"
+			title: "Первая колония"
+			description: ["Поставь Supply Camp (MineColonies) и найми строителя в ратуше.", "Так начинается твоё королевство."]
+			x: 1.0
+			y: 0.0
+			dependencies: ["d400000000000001"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "item", item: { id: "minecraft:emerald", count: 16 } }
+				{ type: "xp", xp: 200 }
+			]
+		}
+		{
+			id: "d400000000000003"
+			title: "Заставы и пропуска"
+			description: ["Купи или заработай «Пропуск заставы» и пройди через первую заставу.", "Ворота откроет страж — покажи пропуск в диалоге."]
+			x: 2.0
+			y: 0.0
+			dependencies: ["d400000000000002"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "command", command: "/scoreboard players add @p guild_guard 1", title: "Ранг стражи +1" }
+				{ type: "xp", xp: 150 }
+			]
+		}
+		{
+			id: "d400000000000004"
+			title: "Набег бандитов"
+			description: ["Отбей набег бандитов у таверны или колонии (событие «Набег бандитов»).", "Армия Recruits — твои союзники: нанимай рекрутов за изумруды."]
+			x: 3.0
+			y: 0.0
+			dependencies: ["d400000000000003"]
+			tasks: [
+				{ type: "kill", entity: "minecraft:pillager", count: 10 }
+			]
+			rewards: [
+				{ type: "item", item: { id: "minecraft:diamond", count: 3 } }
+				{ type: "command", command: "/scoreboard players add @p event_raid 1", title: "Отбит набег" }
+				{ type: "xp", xp: 250 }
+			]
+		}
+	]
+}

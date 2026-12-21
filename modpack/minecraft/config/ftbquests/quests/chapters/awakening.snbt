@@ -1,0 +1,83 @@
+{
+	// Глава 1 — «Пробуждение» (сюжет)
+	// Старт, выбор расы и класса, первый город, знакомство с гильдиями
+	title: "Пробуждение"
+	icon: "minecraft:enchanted_book"
+	tags: ["story"]
+	quests: [
+		{
+			id: "a100000000000001"
+			title: "Первый шаг"
+			description: ["Ты очнулся у ворот королевства. Впереди — целый живой мир: города, таверны, гильдии и подземелья.", "Найди Стража выбора расы в стартовом городе и поговори с ним."]
+			x: 0.0
+			y: 0.0
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "xp", xp: 50 }
+			]
+		}
+		{
+			id: "a100000000000002"
+			title: "Выбор расы"
+			description: ["Человек, Эльф, Дворф или Зверолюд? Страж выбора расскажет о расах и выдаст расовый перк.", "Условие: поговорить со Стражем выбора и получить предмет расы (scoreboard: race)."]
+			x: 1.0
+			y: 0.0
+			dependencies: ["a100000000000001"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "command", command: "/scoreboard players add @p race 1", title: "Раса записана" }
+				{ type: "xp", xp: 50 }
+			]
+		}
+		{
+			id: "a100000000000003"
+			title: "Выбор класса"
+			description: ["Воин, Маг, Разбойник или Жрец? Класс определяет стартовый набор: свиток школы, оружие или зелья.", "Класс навсегда — выбирай с умом (scoreboard: class)."]
+			x: 2.0
+			y: 0.0
+			dependencies: ["a100000000000002"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "command", command: "/scoreboard players add @p class 1", title: "Класс записан" }
+				{ type: "xp", xp: 50 }
+			]
+		}
+		{
+			id: "a100000000000004"
+			title: "Город живёт"
+			description: ["Поговори с тремя жителями города: торговцем, стражником и трактирщиком.", "У каждого — своя реплика, своя работа и своё расписание."]
+			x: 3.0
+			y: 0.0
+			dependencies: ["a100000000000003"]
+			tasks: [
+				{ type: "ftbquests:checkmark", count: 3 }
+			]
+			rewards: [
+				{ type: "item", item: { id: "minecraft:emerald", count: 8 } }
+				{ type: "xp", xp: 100 }
+			]
+		}
+		{
+			id: "a100000000000005"
+			title: "Гильдии королевства"
+			description: ["Посети гильдию охотников и гильдию торговцев, узнай про ранги и пропуска.", "О первой гильдии расскажет Гильдмастер охотников у доски объявлений."]
+			x: 4.0
+			y: 0.0
+			dependencies: ["a100000000000004"]
+			tasks: [
+				{ type: "ftbquests:checkmark", count: 2 }
+			]
+			rewards: [
+				{ type: "command", command: "/scoreboard players add @p guild_trader 1", title: "Знакомство с гильдией торговцев" }
+				{ type: "command", command: "/scoreboard players add @p guild_hunter 1", title: "Знакомство с гильдией охотников" }
+				{ type: "xp", xp: 100 }
+			]
+		}
+	]
+}

@@ -1,0 +1,54 @@
+{
+	// Глава 5 — «Тени в подземельях» (сюжет)
+	// Элитные данжи, магия Wizards, ранги 3-4
+	title: "Тени в подземельях"
+	icon: "minecraft:netherite_sword"
+	tags: ["story"]
+	quests: [
+		{
+			id: "e500000000000001"
+			title: "Элитный данж"
+			description: ["Найди и зачисти крупный данж: крепость When Dungeons Arise, структуру IDAS или катакомбы.", "Награды внутри стоят риска."]
+			x: 0.0
+			y: 0.0
+			dependencies: ["c300000000000002"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "item", item: { id: "minecraft:diamond", count: 6 } }
+				{ type: "xp", xp: 300 }
+			]
+		}
+		{
+			id: "e500000000000002"
+			title: "Высшая магия"
+			description: ["Изучи свиток школы (Iron's Spells) и заклинание Wizards — стань настоящим заклинателем.", "Гильдия магов принимает только class=mage."]
+			x: 1.0
+			y: 0.0
+			dependencies: ["e500000000000001"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "item", item: { id: "minecraft:experience_bottle", count: 16 } }
+				{ type: "xp", xp: 250 }
+			]
+		}
+		{
+			id: "e500000000000003"
+			title: "Ранг 4 гильдии охотников"
+			description: ["Достигни ранга 4 в гильдии охотников (scoreboard guild_hunter ≥ 4).", "Только лучшим открывается путь к финальному боссу."]
+			x: 2.0
+			y: 0.0
+			dependencies: ["e500000000000002"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "item", item: { id: "minecraft:netherite_scrap", count: 2 } }
+				{ type: "xp", xp: 350 }
+			]
+		}
+	]
+}

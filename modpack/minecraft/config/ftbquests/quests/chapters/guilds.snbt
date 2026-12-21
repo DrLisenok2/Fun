@@ -1,0 +1,185 @@
+{
+	// Гильдии — квесты рангов (все 4 гильдии)
+	// Награды команд поднимают scoreboard: guild_hunter / guild_trader / guild_guard / guild_church
+	title: "Гильдии королевства"
+	icon: "minecraft:emerald"
+	tags: ["guilds"]
+	quests: [
+		// ===== ГИЛЬДИЯ ОХОТНИКОВ (ранги 1-5) =====
+		{
+			id: "c300000000000001"
+			title: "Охотник I: слизни и пауки"
+			description: ["Вступи в гильдию охотников и принеси доказательства: убей 5 враждебных мобов.", "Квестодатель — Гильдмастер охотников."]
+			x: 0.0
+			y: -1.0
+			tasks: [
+				{ type: "kill", entity: "minecraft:zombie", count: 5 }
+			]
+			rewards: [
+				{ type: "command", command: "/scoreboard players add @p guild_hunter 1", title: "Ранг охотника +1" }
+				{ type: "item", item: { id: "minecraft:emerald", count: 4 } }
+				{ type: "xp", xp: 100 }
+			]
+		}
+		{
+			id: "c300000000000002"
+			title: "Охотник II: зачистка данжа"
+			description: ["Зачисти одно подземелье полностью (Dungeons and Taverns, When Dungeons Arise или IDAS)."]
+			x: 1.0
+			y: -1.0
+			dependencies: ["c300000000000001"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "command", command: "/scoreboard players add @p guild_hunter 1", title: "Ранг охотника +1" }
+				{ type: "item", item: { id: "minecraft:diamond", count: 2 } }
+				{ type: "xp", xp: 150 }
+			]
+		}
+		{
+			id: "c300000000000003"
+			title: "Охотник III: первый босс"
+			description: ["Победи босса L_Ender's Cataclysm и принеси трофей Гильдмастеру.", "С ранга 3 открываются элитные данжи и редкие свитки."]
+			x: 2.0
+			y: -1.0
+			dependencies: ["c300000000000002"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "command", command: "/scoreboard players add @p guild_hunter 1", title: "Ранг охотника +1" }
+				{ type: "item", item: { id: "minecraft:diamond", count: 4 } }
+				{ type: "xp", xp: 250 }
+			]
+		}
+		// ===== ГИЛЬДИЯ ТОРГОВЦЕВ (ранги 1-3) =====
+		{
+			id: "c300000000000011"
+			title: "Торговец I: доставка"
+			description: ["Принеси Гильдмастеру торговцев 16 железных слитков — первый взнос в караван."]
+			x: 0.0
+			y: 0.0
+			tasks: [
+				{ type: "item", item: { id: "minecraft:iron_ingot", count: 16 } }
+			]
+			rewards: [
+				{ type: "command", command: "/scoreboard players add @p guild_trader 1", title: "Ранг торговца +1" }
+				{ type: "item", item: { id: "minecraft:emerald", count: 8 } }
+				{ type: "xp", xp: 100 }
+			]
+		}
+		{
+			id: "c300000000000012"
+			title: "Торговец II: письмо в таверну"
+			description: ["Доставь запечатанное письмо трактирщику ближайшей таверны (предмет «Письмо» выдаёт квестодатель)."]
+			x: 1.0
+			y: 0.0
+			dependencies: ["c300000000000011"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "command", command: "/scoreboard players add @p guild_trader 1", title: "Ранг торговца +1" }
+				{ type: "item", item: { id: "minecraft:emerald", count: 12 } }
+				{ type: "xp", xp: 150 }
+			]
+		}
+		{
+			id: "c300000000000013"
+			title: "Торговец III: товар с заставы"
+			description: ["Купи у стражи заставы партию ресурсов и верни её Гильдмастеру.", "С ранга 3 открывается доступ к каравану и скидкам."]
+			x: 2.0
+			y: 0.0
+			dependencies: ["c300000000000012"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "command", command: "/scoreboard players add @p guild_trader 1", title: "Ранг торговца +1" }
+				{ type: "item", item: { id: "minecraft:gold_ingot", count: 16 } }
+				{ type: "xp", xp: 200 }
+			]
+		}
+		// ===== СТРАЖА КОРОЛЕВСТВА (ранги 1-4) =====
+		{
+			id: "c300000000000021"
+			title: "Страж I: патруль"
+			description: ["Пройди патрульный маршрут от ворот до заставы и обратно."]
+			x: 0.0
+			y: 1.0
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "command", command: "/scoreboard players add @p guild_guard 1", title: "Ранг стражи +1" }
+				{ type: "item", item: { id: "minecraft:iron_sword", count: 1 } }
+				{ type: "xp", xp: 100 }
+			]
+		}
+		{
+			id: "c300000000000022"
+			title: "Страж II: охрана гостиницы"
+			description: ["Отбей нападение бандитов у гостиницы (событие «Набег» или сюжетный спавн)."]
+			x: 1.0
+			y: 1.0
+			dependencies: ["c300000000000021"]
+			tasks: [
+				{ type: "kill", entity: "minecraft:pillager", count: 5 }
+			]
+			rewards: [
+				{ type: "command", command: "/scoreboard players add @p guild_guard 1", title: "Ранг стражи +1" }
+				{ type: "item", item: { id: "minecraft:shield", count: 1 } }
+				{ type: "xp", xp: 150 }
+			]
+		}
+		{
+			id: "c300000000000023"
+			title: "Страж III: пропуск заставы"
+			description: ["Получи у стражи «Пропуск заставы» — теперь ты можешь проходить через заставы королевства.", "С ранга 3 — бесплатный проход и броня стражи."]
+			x: 2.0
+			y: 1.0
+			dependencies: ["c300000000000022"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "command", command: "/scoreboard players add @p guild_guard 1", title: "Ранг стражи +1" }
+				{ type: "item", item: { id: "minecraft:iron_chestplate", count: 1 } }
+				{ type: "xp", xp: 200 }
+			]
+		}
+		// ===== ЦЕРКОВЬ / ГОСПИТАЛЬ (ранги 1-2) =====
+		{
+			id: "c300000000000031"
+			title: "Церковь I: целебные травы"
+			description: ["Принеси жрице-целительнице 8 золотых морковей или целебных зелий."]
+			x: 0.0
+			y: 2.0
+			tasks: [
+				{ type: "item", item: { id: "minecraft:golden_carrot", count: 8 } }
+			]
+			rewards: [
+				{ type: "command", command: "/scoreboard players add @p guild_church 1", title: "Ранг церкви +1" }
+				{ type: "item", item: { id: "minecraft:potion", count: 2 } }
+				{ type: "xp", xp: 100 }
+			]
+		}
+		{
+			id: "c300000000000032"
+			title: "Церковь II: благословение"
+			description: ["Сопроводи паломника от города до часовни (Structory/CTOV) и получи благословение.", "С ранга 2 — скидка на лечение и свитки жреца."]
+			x: 1.0
+			y: 2.0
+			dependencies: ["c300000000000031"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "command", command: "/scoreboard players add @p guild_church 1", title: "Ранг церкви +1" }
+				{ type: "item", item: { id: "minecraft:experience_bottle", count: 4 } }
+				{ type: "xp", xp: 150 }
+			]
+		}
+	]
+}

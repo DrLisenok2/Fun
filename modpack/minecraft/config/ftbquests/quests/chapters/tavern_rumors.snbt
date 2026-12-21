@@ -1,0 +1,66 @@
+{
+	// Глава 2 — «Слухи таверны» (сюжет)
+	// Первые квесты трактирщика, первое подземелье
+	title: "Слухи таверны"
+	icon: "minecraft:bread"
+	tags: ["story"]
+	quests: [
+		{
+			id: "b200000000000001"
+			title: "Знакомство с трактирщиком"
+			description: ["Каждая таверна — сердце дороги. Трактирщик знает слухи, сдаёт комнаты и берёт курьерские поручения.", "Поговори с трактирщиком в ближайшей таверне (Dungeons and Taverns или таверна в деревне)."]
+			x: 0.0
+			y: 0.0
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "xp", xp: 50 }
+			]
+		}
+		{
+			id: "b200000000000002"
+			title: "Комната на ночь"
+			description: ["Переночуй в гостинице — утром мир покажется добрее.", "Арендуй комнату у трактирщика (диалог «Переночевать»)."]
+			x: 1.0
+			y: 0.0
+			dependencies: ["b200000000000001"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "item", item: { id: "minecraft:cooked_beef", count: 4 } }
+			]
+		}
+		{
+			id: "b200000000000003"
+			title: "Слух о сокровищах"
+			description: ["Трактирщик слышал о старом подземелье неподалёку. Проверь карту и найди вход.", "Подсказка: /locate structure dungeons_and_taverns:tavern подскажет ближайшую таверну, а подземелья — по дорогам."]
+			x: 2.0
+			y: 0.0
+			dependencies: ["b200000000000002"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "item", item: { id: "minecraft:torch", count: 16 } }
+			]
+		}
+		{
+			id: "b200000000000004"
+			title: "Первое подземелье"
+			description: ["Спустись в первое подземелье и выберись живым.", "Это твой первый экзамен. Заходи подготовленным."]
+			x: 3.0
+			y: 0.0
+			dependencies: ["b200000000000003"]
+			tasks: [
+				{ type: "ftbquests:checkmark" }
+			]
+			rewards: [
+				{ type: "item", item: { id: "minecraft:iron_ingot", count: 8 } }
+				{ type: "command", command: "/scoreboard players add @p guild_hunter 1", title: "Репутация охотника" }
+				{ type: "xp", xp: 150 }
+			]
+		}
+	]
+}
